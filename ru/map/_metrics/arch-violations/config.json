@@ -1,0 +1,10 @@
+{
+  "label": "Нарушения границ",
+  "component": "${{ mapward:// }}/_plugins/arch-lint/violations.tsx",
+  "params": {},
+  "agent": {
+    "plugin": "${{ mapward:// }}/_plugins/arch-lint",
+    "method": "violations",
+    "params": { "metric": "mapward://_metrics/arch-violations" }
+  }
+}

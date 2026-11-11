@@ -1,0 +1,16 @@
+{
+  "label": "Архитектура кода",
+  "component": "${{ mapward:// }}/_plugins/arch-lint/view.tsx",
+  "params": {
+    "path": "",
+    "depth": 2
+  },
+  "agent": {
+    "plugin": "${{ mapward:// }}/_plugins/arch-lint",
+    "method": "graph",
+    "params": {
+      "form": "graph",
+      "metric": "mapward://_metrics/arch-canvas"
+    }
+  }
+}

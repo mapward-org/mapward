@@ -1,0 +1,14 @@
+{
+  "label": "Фичи",
+  "component": "${{ mapward:// }}/_plugins/features/view.tsx",
+  "params": {
+    "preset": "features"
+  },
+  "agent": {
+    "plugin": "${{ mapward:// }}/_plugins/features",
+    "method": "view",
+    "params": {
+      "view": "mapward://features/_metrics/canvas"
+    }
+  }
+}

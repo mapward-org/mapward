@@ -21,9 +21,11 @@ import { expect, test } from "vitest";
  *   50 строк. Набор `lib/ui` общий, внутри себя собирается сам;
  * - `model` и `pure-model` не знают React, `pure-model` — и сторов: это чистые функции;
  * - MobX в клиенте нет: состояние — сторы на потоках (`lib/store`);
- * - `model`, `adapters` и `ui` друг друга не импортируют, `pure-model` не импортирует никого из них;
- * - фичи друг друга не импортируют;
  * - состояние React не заводится нигде: ни `useState`, ни эффектов, ни мемоизации.
+ *
+ * Импортные границы — `model`, `adapters` и `ui` друг друга не импортируют, `pure-model` никого из
+ * них, `ui` не знает портов фичи, фичи друг друга не импортируют — держит arch-lint по
+ * `evo.config.ts` (`pnpm lint`), а не этот тест.
  */
 
 const ROOT = "packages/abstract-react-client/src";
@@ -328,36 +330,6 @@ test("слои клиента держатся правил — решение 0
       }
 
       if (source.includes("rxjs-react")) fail(relative, statement, "переходники rxjs → React ушли");
-
-      // Куда ведёт относительный импорт — внутри клиента.
-      const target = source.startsWith(".")
-        ? slash(path.relative(ROOT, path.resolve(path.dirname(full), source)))
-        : undefined;
-      if (target) {
-        const targetFeature = featureOf(target);
-        if (feature && targetFeature && targetFeature !== feature) {
-          fail(relative, statement, `фича ${feature} импортирует фичу ${targetFeature}`);
-        }
-        const targetLayer = layerOf(target);
-        const sameUnit =
-          feature !== undefined ? targetFeature === feature : !target.startsWith("features/");
-        if (layer && targetLayer && sameUnit && targetLayer !== layer) {
-          const allowed: Record<string, string[]> = {
-            compose: ["model", "adapters", "ui", "pure-model"],
-            entry: ["compose", "model", "adapters", "ui", "pure-model"],
-            model: ["pure-model"],
-            adapters: ["pure-model"],
-            ui: ["pure-model"],
-            "pure-model": [],
-          };
-          if (!(allowed[layer] ?? []).includes(targetLayer)) {
-            fail(relative, statement, `${layer} импортирует ${targetLayer}`);
-          }
-        }
-        if (layer === "ui" && /(^|\/)ports\.tsx?$/.test(target) && target.startsWith("features/")) {
-          fail(relative, statement, "ui не знает портов фичи — всё приходит пропсами");
-        }
-      }
 
       if ((layer === "model" || layer === "pure-model") && /^react(-dom)?(\/|$)/.test(source)) {
         fail(relative, statement, `${layer} не знает React`);

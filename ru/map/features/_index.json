@@ -1,0 +1,15 @@
+{
+  "name": "Фичи",
+  "extends": "mapward://prototypes/features",
+  "metric-groups": {
+    "groups": [
+      {
+        "key": "фичи",
+        "label": "Фичи",
+        "description": "Все фичи mapward на одном холсте, закрытые тоже; стрелка «Зависит от» ведёт к фиче, которая нужна раньше.",
+        "metrics": ["canvas"],
+        "layout": "mapward://_layouts/fill.tsx"
+      }
+    ]
+  }
+}

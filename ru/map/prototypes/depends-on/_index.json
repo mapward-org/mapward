@@ -1,0 +1,4 @@
+{
+  "name": "Зависит от",
+  "extends": "mapward://prototypes/relation"
+}

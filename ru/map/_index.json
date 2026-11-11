@@ -11,25 +11,31 @@
         "layout": "./layout-quick.tsx"
       },
       {
-        "key": "продукт",
-        "label": "Работа с продуктом",
-        "description": "Что делаем и почему: идеи, требования, решения и проверки к ним.",
+        "key": "фичи",
+        "label": "Фичи",
+        "description": "Фичи на полке «Фичи» по этапам: Intent → Design → Plan → Build → Verify → Docs → Закрыть. Стрелка «Зависит от» — от фичи к той, что нужна раньше.",
+        "metrics": ["features"],
+        "layout": "mapward://_layouts/fill.tsx"
+      },
+      {
+        "key": "доки",
+        "label": "Доки",
+        "description": "Слепок того, что верно сейчас: продуктовый реестр требований и архитектурные доки, и лог решений — почему стало так. Правит их этап Docs каждой фичи.",
         "metrics": [
           "product-docs",
-          "requirements-todo",
           "requirements",
+          "architecture-docs",
           "decisions",
-          "decisions-drift",
           "requirements-links",
           "links"
         ]
       },
       {
         "key": "архитектура",
-        "label": "Архитектура",
-        "description": "Как устроен монореп: доки, связи между пакетами и их качество.",
-        "metrics": ["architecture-docs", "package-deps", "architecture-quality", "children"],
-        "layout": "./layout-architecture.tsx"
+        "label": "Архитектура кода",
+        "description": "arch-lint по evo.config.ts на корне: нарушения границ, разрывы цепочки «абстракция → раздел доки → запись в логе решений» и холст всего репозитория.",
+        "metrics": ["arch-violations", "arch-drift", "package-deps", "arch-canvas"],
+        "layout": "mapward://_layouts/fill.tsx"
       },
       {
         "key": "агенту",
@@ -38,16 +44,16 @@
         "metrics": ["agent-requirements", "agent-decisions", "agent-build", "agent-worktree"]
       },
       {
-        "key": "дисплеи",
-        "label": "Тестовые дисплеи",
-        "description": "Метрики, нарисованные своими React-компонентами (решение 0037): образцы, на которых проверяется дисплей `component`.",
+        "key": "образцы",
+        "label": "Образцы метрик",
+        "description": "Метрики со своими React-компонентами (решение 0037): образцы, на которых проверяется, как компонент зовёт плагины и рисует данные.",
         "metrics": ["test-maps", "demo-directives", "demo-decisions", "demo-kit"]
       },
       {
         "key": "карта",
         "label": "Про карту",
         "description": "Из чего собрана карта и как ею пользуются.",
-        "metrics": ["prototypes", "shared-metrics", "guide", "directive-runs"]
+        "metrics": ["prototypes", "shared-metrics", "guide", "directive-runs", "children"]
       }
     ]
   }

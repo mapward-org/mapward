@@ -1,0 +1,7 @@
+{
+  "label": "Проверить границы",
+  "description": "arch-lint по evo.config.ts: нарушения импортных границ строками; есть нарушения — прогон красный. То же, что pnpm lint:arch.",
+  "plugin": "${{ mapward:// }}/_plugins/arch-lint",
+  "method": "validate",
+  "params": {}
+}

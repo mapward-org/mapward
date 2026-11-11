@@ -1,0 +1,10 @@
+{
+  "label": "Расхождения",
+  "component": "${{ mapward:// }}/_plugins/arch-lint/drift.tsx",
+  "params": { "decisions": "ru/docs/decisions" },
+  "agent": {
+    "plugin": "${{ mapward:// }}/_plugins/arch-lint",
+    "method": "drift",
+    "params": { "metric": "mapward://_metrics/arch-drift" }
+  }
+}

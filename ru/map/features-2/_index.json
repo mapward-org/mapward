@@ -1,0 +1,4 @@
+{
+  "name": "Фичи",
+  "extends": "mapward://prototypes/features"
+}

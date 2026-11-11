@@ -30,6 +30,14 @@ const EXCEPTIONS: Record<string, { count: number; why: string }> = {
     count: 1,
     why: "копия objects-map в карте этого репозитория — то же, что в реестре",
   },
+  "ru/map/_plugins/features/model/view.ts": {
+    count: 4,
+    why: "копия вьюхи objects-map в холсте фич — то же, что в реестре",
+  },
+  "ru/map/_plugins/features/index.ts": {
+    count: 1,
+    why: "холст фич — наследник objects-map: операция холста ищет связи к удаляемому и концы стрелок по всей карте и держит её только на время пачки",
+  },
   "packages/plugins/registry/objects-map/model/view.ts": {
     count: 4,
     why: "вьюха: маска `x/**`, раскрытые рамки, связи из placeRelations; объекты прототипа по всей карте — иначе как обходом их не найти",

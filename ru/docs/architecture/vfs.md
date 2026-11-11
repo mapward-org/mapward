@@ -48,5 +48,5 @@ src/
 ## Правила
 
 Ни от кого из наших пакетов не зависит; от него — `abstract-server` и `@mapward/plugin`
-(`tests/dependency-direction.test.ts`). Платформы не знает: порты приходят снаружи
+(`allowedDependencies` в `evo.config.ts`, проверяет arch-lint). Платформы не знает: порты приходят снаружи
 (`tests/platform-independence.test.ts`).

@@ -1,0 +1,27 @@
+{
+  "name": "mapward-plugin-arch-lint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Плагин mapward: архитектурный линтер edlint (Evolution Design) с холстом архитектуры кода, нарушениями границ и «Расхождениями» с доками. Зависимости ставит mapward при установке: npm install --omit=dev --omit=peer.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "arch-lint": "./cli.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --no-warnings --test \"tests/*.test.ts\"",
+    "lint": "node --experimental-strip-types --no-warnings cli.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.10.0",
+    "minimatch": "^10.0.1",
+    "rxjs": "^7.8.2",
+    "typescript": "~5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0"
+  }
+}

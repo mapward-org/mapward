@@ -469,14 +469,13 @@ test("карта worktree: метрики нового вида отвечают
   };
   try {
     // Вид — компонент встроенного `views`, запрос — тот же источник, что у вида, после подстановок.
-    const version = metricOf("mapward://packages/core/_metrics/version");
-    expect(version.config.component).toBe(`${plugins}/views/text.tsx`);
-    expect(version.config.agent).toEqual((version.config.params as { source: unknown }).source);
-    expect(version.config.agent).toMatchObject({ plugin: `${plugins}/shell`, method: "json" });
+    const fresh = metricOf("mapward://_metrics/agent-build");
+    expect(fresh.config.component).toBe(`${plugins}/views/list.tsx`);
+    expect(fresh.config.agent).toEqual((fresh.config.params as { source: unknown }).source);
+    expect(fresh.config.agent).toMatchObject({ plugin: `${plugins}/shell`, method: "json" });
 
-    // script → shell.json: версия пакета из его package.json.
-    const text = (await asked("mapward://packages/core/_metrics/version")) as { text: string };
-    expect(text.text).toMatch(/^\d+\.\d+\.\d+/);
+    // script → shell.json: свежесть сборок скриптом, корень проекта — аргументом.
+    expect(await asked("mapward://_metrics/agent-build")).toBeDefined();
 
     // read-dir + git-status → files.tree с git: дерево доков архитектуры.
     const docs = (await asked("mapward://_metrics/architecture-docs")) as {
@@ -491,20 +490,18 @@ test("карта worktree: метрики нового вида отвечают
     const src = listing.children.find((node) => node.label === "src");
     expect(src?.actions?.map((action) => action.run)).toContain("file-new");
 
-    // Требования своего объекта: дерево с текстом → статусы скриптом, объект — окружением.
-    const own = (await asked("mapward://packages/core/_metrics/requirements")) as {
-      children: unknown[];
-    };
-    expect(Array.isArray(own.children)).toBe(true);
+    // Реестр требований: дерево с текстом → статусы скриптом.
+    const registry = (await asked("mapward://_metrics/requirements")) as { children: unknown[] };
+    expect(registry.children.length).toBeGreaterThan(0);
 
     // prompt → agent.ask: сохранённый ответ из файла рядом с объектом, без нового вопроса.
-    const drift = metricOf("mapward://packages/core/_metrics/code-drift");
-    expect(drift.config.agent).toMatchObject({
+    const tests = metricOf("mapward://packages/core/_metrics/tests");
+    expect(tests.config.agent).toMatchObject({
       plugin: `${plugins}/agent`,
       method: "ask",
-      params: { cache: `${here.mapPath}/packages/core/_metrics/code-drift/answer.json` },
+      params: { cache: `${here.mapPath}/packages/core/_metrics/tests/answer.json` },
     });
-    expect(await asked("mapward://packages/core/_metrics/code-drift")).toMatchObject({
+    expect(await asked("mapward://packages/core/_metrics/tests")).toMatchObject({
       asked: true,
       updatedAt: expect.any(String) as unknown,
     });
@@ -518,7 +515,7 @@ test("карта worktree: метрики нового вида отвечают
     // Вид собирается тем же сборщиком, что любой компонент метрики.
     const build = await new Promise<{ errors?: string[]; code?: string }>((resolve, reject) => {
       const subscription = map
-        .watchComponent({ ...here, metric: "mapward://packages/core/_metrics/version" })
+        .watchComponent({ ...here, metric: "mapward://_metrics/agent-build" })
         .subscribe({
           next: (value) => {
             resolve(value as { errors?: string[]; code?: string });

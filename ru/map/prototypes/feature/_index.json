@@ -1,0 +1,20 @@
+{
+  "name": "Фича",
+  "extends": "mapward://prototypes/base",
+  "prompt": "Это фича mapward, её папка — ${{ mapward://~ }} (<папка фичи> — имя этой папки), директива — в её _directives/. Артефакты фичи (intent.md, spec.md, design.md, plan.md) лежат прямо в этой папке, в карте основного дерева ${{ mapward://@ }}, ветка main. Код фичи — в ворктри d:/my-space/worktrees/mapward/<папка фичи>, ветка feature/<папка фичи>; его заводит Build. Процесс — ${{ mapward://@ }}/ru/docs/process/Процесс разработки.md, шаблоны артефактов — ${{ mapward://@ }}/ru/docs/process/шаблоны/, как писать — ${{ mapward://@ }}/ru/docs/process/Как писать для человека.md. Продуктовый реестр требований — ${{ mapward://@ }}/ru/requirements/ (папка архитектура/ уходит в доки), архитектурные доки — ${{ mapward://@ }}/ru/docs/architecture/, лог решений — ${{ mapward://@ }}/ru/docs/decisions/, разметка архитектуры кода — ${{ mapward://@ }}/evo.config.ts. Другие фичи — полка `mapward://features`, связи «Зависит от» между ними — `mapward://features-links`.",
+  "directives-workflow": {
+    "mode": "replace",
+    "prompt": "Процесс — AI-native SDLC playbook (academy.claude.com/courses/ai-native-sdlc-playbook): Intent → Design → Plan → Build → Verify, дальше наши Docs → Закрыть. Все роли — инициатор, product owner, инженер, ревьюер — играет автор директивы. Гейт между этапами — его запуск следующего этапа: запуск значит, что артефакт прошлого этапа одобрен. У артефакта в шапке строка `Status: draft` или `Status: approved`; её видно на карточке фичи.\n\nПапка фичи живёт в main основного дерева: каждый этап в конце коммитит её туда сразу и точечно — `git commit -- <пути>` (новый файл сперва `git add -- <путь>`), чтобы соседние ворктри видели чужие фичи. Код, требования, архитектурные доки и запись в логе решений — в ворктри фичи, в её ветке, до «Закрыть». Каждый этап в ворктри начинает с `git merge main`.\n\nРеплики в тред отдавай параметром `reply` в `finish_directive`, цитатой `> [AI]`, а не правкой файла. Нижний ответ автора сильнее верхнего. Под твоей последней репликой ответа нет, а этап запустили — это «ок».\n\nПервым шагом этапа запиши его номер в `props.stage` файла `_index.json` фичи (${{ mapward://~ }}/_index.json): Intent — 1, Design — 2, Plan — 3, Build — 4, Verify — 5, Docs — 6, Закрыть — 7. По нему рисуется бар на превью карточки."
+  },
+  "metric-groups": {
+    "groups": [
+      {
+        "key": "этап",
+        "label": "Этап",
+        "description": "Где фича в процессе, все её доки со статусами, запись в логе решений и директива.",
+        "metrics": ["stage"],
+        "defaultPreview": true
+      }
+    ]
+  }
+}

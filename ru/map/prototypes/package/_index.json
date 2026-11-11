@@ -7,25 +7,18 @@
   "metric-groups": {
     "groups": [
       {
-        "key": "всё",
-        "label": "Всё",
-        "metrics": [
-          "code",
-          "version",
-          "tests",
-          "lint",
-          "public-api",
-          "architecture",
-          "requirements-todo",
-          "architecture-drift",
-          "code-drift",
-          "decisions",
-          "requirements",
-          "howto",
-          "files",
-          "files-live"
-        ],
+        "key": "код",
+        "label": "Код",
+        "description": "Код пакета: файлы, тесты и линтер.",
+        "metrics": ["code", "tests", "lint", "files"],
         "layout": "./layout.tsx"
+      },
+      {
+        "key": "архитектура",
+        "label": "Архитектура кода",
+        "description": "Холст arch-lint по папке объекта: рамки — абстракции из evo.config.ts, внутри модули, стрелки — импорты; красное — нарушение границы. У рамки — ссылка на её раздел архитектурной доки.",
+        "metrics": ["architecture"],
+        "layout": "mapward://_layouts/fill.tsx"
       },
       {
         "key": "превью",

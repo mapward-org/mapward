@@ -1,0 +1,5 @@
+{
+  "name": "Фичи",
+  "extends": "mapward://prototypes/base",
+  "prompt": "Полка фич mapward: дети — фичи по прототипу `mapward://prototypes/feature`, связи «Зависит от» между ними (прототип `mapward://prototypes/depends-on`) — в `mapward://features-links`. Новая фича — объект здесь, папка по-английски через дефис, идея — директивой на нём. Процесс — ${{ mapward://@ }}/ru/docs/process/Процесс разработки.md. Холст фич — метрика canvas, плагин ${{ mapward:// }}/_plugins/features: правка холста — call_plugin edit, раскладка — layout-map."
+}

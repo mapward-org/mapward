@@ -1,0 +1,10 @@
+{
+  "label": "Архитектура кода",
+  "component": "${{ mapward:// }}/_plugins/arch-lint/view.tsx",
+  "params": { "path": "${{ mapward://~#props.fullPath }}" },
+  "agent": {
+    "plugin": "${{ mapward:// }}/_plugins/arch-lint",
+    "method": "graph",
+    "params": { "path": "${{ mapward://~#props.fullPath }}", "form": "graph" }
+  }
+}

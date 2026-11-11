@@ -6,7 +6,7 @@
       "plugin": "${{ mapward:// }}/_plugins/shell",
       "method": "json",
       "params": {
-        "command": "node \"${{ mapward://prototypes/system }}/_metrics/requirements/links.mjs\"",
+        "command": "node \"${{ mapward:// }}/_metrics/requirements/links.mjs\"",
         "from": {
           "plugin": "${{ mapward:// }}/_plugins/files",
           "method": "tree",
@@ -25,7 +25,7 @@
     "plugin": "${{ mapward:// }}/_plugins/shell",
     "method": "json",
     "params": {
-      "command": "node \"${{ mapward://prototypes/system }}/_metrics/requirements/links.mjs\"",
+      "command": "node \"${{ mapward:// }}/_metrics/requirements/links.mjs\"",
       "from": {
         "plugin": "${{ mapward:// }}/_plugins/files",
         "method": "tree",

@@ -1,0 +1,15 @@
+{
+  "label": "Фичи в работе",
+  "component": "${{ mapward:// }}/_plugins/features/view.tsx",
+  "params": {
+    "preset": "features",
+    "hideClosed": true
+  },
+  "agent": {
+    "plugin": "${{ mapward:// }}/_plugins/features",
+    "method": "view",
+    "params": {
+      "view": "mapward://_metrics/features"
+    }
+  }
+}

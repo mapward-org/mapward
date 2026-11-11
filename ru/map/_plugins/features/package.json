@@ -1,0 +1,9 @@
+{
+  "name": "mapward-plugin-features",
+  "private": true,
+  "description": "Холст фич mapward: фичи полки «Фичи» и стрелки «Зависит от». Зависимости ставит mapward при установке плагина: npm install --omit=dev --omit=peer.",
+  "type": "module",
+  "dependencies": {
+    "@xyflow/react": "^12.10.0"
+  }
+}

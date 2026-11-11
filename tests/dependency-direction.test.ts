@@ -3,36 +3,10 @@ import path from "node:path";
 import { expect, test } from "vitest";
 
 /**
- * Инвариант решения 0014: зависимости идут в одну сторону. `core` не знает никого, клиент не
- * знает сервера, пакет не знает приложений. В диффе один удобный импорт выглядит безобидно —
- * поэтому проверяет тест, а не ревью.
+ * Инвариант решения 0014 — зависимости пакетов идут в одну сторону — держит arch-lint по импортам
+ * (`evo.config.ts`, `pnpm lint`). Здесь остаётся то, чего по импортам исходников не видно: что
+ * пакет встраивает в свою сборку и что знают встроенные плагины.
  */
-const ALLOWED: Record<string, string[]> = {
-  "@mapward/core": [],
-  // Файлы потоками с точечной подпиской: не знает ни node, ни карты, среда приходит портами.
-  // Им живут модель карты на сервере и плагины — через `@mapward/plugin`, который его встраивает.
-  "@mapward/vfs": [],
-  // Текст инструмента, который едет вместе с ним: не зависит ни от кого, и зависеть не от чего.
-  "@mapward/docs": [],
-  // Серверная часть плагина: публикуется для чужих проектов, как API окна, и не знает никого.
-  // Сервер берёт её протокол и рантайм: собранный пакет едет в сборку каждого плагина текстом.
-  // Модель карты пакет встраивает в свою сборку — см. INLINED.
-  "@mapward/plugin": [],
-  // Исходники встроенных плагинов — текстом, как доки: пакет не знает никого, а сервер копирует
-  // их в карту.
-  "@mapward/plugins": [],
-  "@mapward/abstract-server": [
-    "@mapward/core",
-    "@mapward/docs",
-    "@mapward/plugin",
-    "@mapward/plugins",
-    "@mapward/vfs",
-  ],
-  // API окна для компонента метрики (решение 0037): типы публикуются для чужих проектов, поэтому
-  // не знают никого из своих; клиент берёт их, чтобы типы и то, что он подменяет, не разъехались.
-  "@mapward/component": [],
-  "@mapward/abstract-react-client": ["@mapward/core", "@mapward/component"],
-};
 
 /**
  * Что пакет встраивает в свою сборку целиком: свой пакет только на время сборки
@@ -62,24 +36,6 @@ async function manifest(dir: string): Promise<{ name: string; deps: string[]; de
   };
 }
 
-test("packages depend in one direction only", async () => {
-  const entries = await readdir("packages", { withFileTypes: true });
-  const packages = await Promise.all(
-    entries
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => manifest(path.join("packages", entry.name))),
-  );
-
-  expect(packages.length).toBeGreaterThan(0);
-
-  for (const pkg of packages) {
-    const allowed = ALLOWED[pkg.name];
-    expect(allowed, `нет правила для ${pkg.name}`).toBeDefined();
-    const ours = pkg.deps.filter((dep) => dep.startsWith("@mapward/"));
-    expect(ours.toSorted(), pkg.name).toEqual((allowed ?? []).toSorted());
-  }
-});
-
 test("what a package inlines is a build-time dependency, and its bundle imports none of ours", async () => {
   for (const [name, rule] of Object.entries(INLINED)) {
     const dir = path.join("packages", name.replace("@mapward/", ""));
@@ -92,29 +48,6 @@ test("what a package inlines is a build-time dependency, and its bundle imports 
     expect(bundle, `${name} импортирует наш пакет в рантайме`).not.toMatch(
       /(from\s*|require\(\s*|import\(\s*)["']@mapward\//,
     );
-  }
-});
-
-test("no package depends on an app", async () => {
-  const apps = await readdir("apps", { withFileTypes: true });
-  const appNames = await Promise.all(
-    apps
-      .filter((entry) => entry.isDirectory())
-      .map(async (entry) => (await manifest(path.join("apps", entry.name))).name),
-  );
-
-  const entries = await readdir("packages", { withFileTypes: true });
-  const packages = await Promise.all(
-    entries
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => manifest(path.join("packages", entry.name))),
-  );
-
-  for (const pkg of packages) {
-    expect(
-      pkg.deps.filter((dep) => appNames.includes(dep)),
-      pkg.name,
-    ).toEqual([]);
   }
 });
 
